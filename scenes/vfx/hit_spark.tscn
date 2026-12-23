@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/vfx/hit_spark.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vfx/hit_spark.png" id="2_tex"]
+
+[node name="HitSpark" type="Node2D"]
+z_index = 50
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="DamageLabel" type="Label" parent="."]
+offset_left = -16.0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = -8.0
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 10
+text = "10"
+horizontal_alignment = 1

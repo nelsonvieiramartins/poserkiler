@@ -1,0 +1,80 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/enemy.gd" id="1_enemy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vfx/shadow.png" id="2_shadow"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/enemies/grunt/grunt_frames.tres" id="3_frames"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="5_hitbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(18, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(24, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(16, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.1, 0.08, 0.14, 0.85)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.95, 0.28, 0.32, 1)
+
+[node name="Enemy" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 0
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_enemy")
+display_name = "POSER GRUNT"
+max_hp = 60
+move_speed_x = 68.0
+move_speed_y = 46.0
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+texture = ExtResource("2_shadow")
+
+[node name="VisualPivot" type="Node2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VisualPivot"]
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+offset = Vector2(0, -28)
+
+[node name="Hurtbox" type="Area2D" parent="VisualPivot"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisualPivot/Hurtbox"]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="Hitbox" type="Area2D" parent="VisualPivot"]
+collision_layer = 16
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("5_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisualPivot/Hitbox"]
+position = Vector2(21, -26)
+shape = SubResource("RectangleShape2D_hit")
+disabled = true
+
+[node name="GroundCollider" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="MiniHPBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -16.0
+offset_top = -56.0
+offset_right = 16.0
+offset_bottom = -52.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+max_value = 60.0
+value = 60.0
+show_percentage = false
